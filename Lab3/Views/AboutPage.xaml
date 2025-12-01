@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab3.AboutPage"
+             Title="Про програму">
+	<StackLayout Padding="12" Spacing="8">
+		<Label Text="ПІБ: Твоє Прізвище Ім'я" />
+		<Label Text="Курс: 2" />
+		<Label Text="Група: ХХ-YY" />
+		<Label Text="Рік: 2025" />
+		<Label Text="Короткий опис: JSON диспетчер (MAUI)" />
+	</StackLayout>
+</ContentPage>

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+x:Class="Lab3.MainPage"
+Title="JSON Диспетчер">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Відкрити" Command="{Binding OpenFileCommand}" />
+        <ToolbarItem Text="Зберегти" Command="{Binding SaveCommand}" />
+        <ToolbarItem Text="Про програму" Command="{Binding Source={x:Static Application.Current}, Path=MainPage.Navigation, Converter={StaticResource AboutNavConverter}}" />
+    </ContentPage.ToolbarItems>
+
+
+    <StackLayout Padding="10" Spacing="8">
+        <Grid ColumnDefinitions="*,*,*">
+            <Entry Placeholder="Пошук за ім'ям" Text="{Binding SearchQuery}" Grid.Column="0" />
+            <Entry Placeholder="Категорія" Text="{Binding CategoryFilter}" Grid.Column="1" />
+            <Entry Placeholder="Мін. кількість" Text="{Binding MinQuantityFilter}" Grid.Column="2" />
+        </Grid>
+
+
+        <CollectionView ItemsSource="{Binding Records}" SelectionMode="Single" x:Name="RecordsView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="6" ColumnDefinitions="2*,*,*,*">
+                        <Label Text="{Binding Name}" Grid.Column="0" />
+                        <Label Text="{Binding Category}" Grid.Column="1" />
+                        <Label Text="{Binding Quantity}" Grid.Column="2" />
+                        <Label Text="{Binding Price}" Grid.Column="3" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+        <StackLayout Orientation="Horizontal" Spacing="10">
+            <Button Text="Додати" Command="{Binding AddCommand}" />
+            <Button Text="Експорт копії" Command="{Binding ExportOriginalCommand}" />
+        </StackLayout>
+    </StackLayout>
+</ContentPage>
